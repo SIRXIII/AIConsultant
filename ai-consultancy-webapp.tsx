@@ -1,5 +1,21 @@
 import React, { useState } from 'react';
-import { Sparkles, Video, Image, Phone, TrendingUp, CheckCircle, Menu, X, ArrowRight, Zap, Users, DollarSign } from 'lucide-react';
+import {
+  Sparkles,
+  Video,
+  Image,
+  Phone,
+  TrendingUp,
+  CheckCircle,
+  Menu,
+  X,
+  ArrowRight,
+  Zap,
+  Users,
+  DollarSign,
+  Star,
+  ShieldCheck,
+  Calendar,
+} from 'lucide-react';
 
 export default function AIConsultancy() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -12,13 +28,15 @@ export default function AIConsultancy() {
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormSubmitted(true);
     setTimeout(() => setFormSubmitted(false), 3000);
   };
 
-  const handleChange = (e) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -39,12 +57,13 @@ export default function AIConsultancy() {
               <a href="#services" className="text-gray-700 hover:text-purple-600 transition">Services</a>
               <a href="#how-it-works" className="text-gray-700 hover:text-purple-600 transition">How It Works</a>
               <a href="#industries" className="text-gray-700 hover:text-purple-600 transition">Industries</a>
+              <a href="#pricing" className="text-gray-700 hover:text-purple-600 transition">Pricing</a>
               <a href="#contact" className="text-gray-700 hover:text-purple-600 transition">Contact</a>
             </div>
 
-            <button className="hidden md:block bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition">
+            <a href="#contact" className="hidden md:block bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition">
               Book Consultation
-            </button>
+            </a>
 
             <button 
               className="md:hidden"
@@ -61,10 +80,11 @@ export default function AIConsultancy() {
               <a href="#services" className="block text-gray-700 hover:text-purple-600">Services</a>
               <a href="#how-it-works" className="block text-gray-700 hover:text-purple-600">How It Works</a>
               <a href="#industries" className="block text-gray-700 hover:text-purple-600">Industries</a>
+              <a href="#pricing" className="block text-gray-700 hover:text-purple-600">Pricing</a>
               <a href="#contact" className="block text-gray-700 hover:text-purple-600">Contact</a>
-              <button className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-2 rounded-lg">
+              <a href="#contact" className="w-full inline-flex items-center justify-center bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-2 rounded-lg">
                 Book Consultation
-              </button>
+              </a>
             </div>
           </div>
         )}
@@ -83,12 +103,28 @@ export default function AIConsultancy() {
             Stay ahead of your competition with AI-powered marketing, automated customer service, and industry-specific strategies tailored to your business.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:shadow-xl transition flex items-center justify-center">
-              Get Started Today <ArrowRight className="ml-2" />
-            </button>
-            <button className="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-purple-50 transition">
+            <a href="#contact" className="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:shadow-xl transition flex items-center justify-center">
+              Get Started <ArrowRight className="ml-2" />
+            </a>
+            <a href="#case-studies" className="border-2 border-purple-600 text-purple-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-purple-50 transition">
               Watch Demo
-            </button>
+            </a>
+            <a href="#services" className="border-2 border-transparent text-purple-700 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-purple-50 transition">
+              Learn More
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Indicators */}
+      <section className="py-8 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center text-gray-500 text-sm mb-6">Trusted by local businesses</div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 items-center opacity-80">
+            <div className="bg-white border border-gray-100 rounded-lg py-4 px-6 text-center text-gray-600 font-semibold">Cafe Aurora</div>
+            <div className="bg-white border border-gray-100 rounded-lg py-4 px-6 text-center text-gray-600 font-semibold">UrbanFit Gym</div>
+            <div className="bg-white border border-gray-100 rounded-lg py-4 px-6 text-center text-gray-600 font-semibold">Bloom Dental</div>
+            <div className="bg-white border border-gray-100 rounded-lg py-4 px-6 text-center text-gray-600 font-semibold">ShopLocal</div>
           </div>
         </div>
       </section>
@@ -341,6 +377,156 @@ export default function AIConsultancy() {
         </div>
       </section>
 
+      {/* Case Studies */}
+      <section id="case-studies" className="py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-4">Proven Results</h2>
+          <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+            Real outcomes from local businesses using our AI implementations.
+          </p>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+              <div className="flex items-center gap-3 mb-4">
+                <ShieldCheck className="w-6 h-6 text-emerald-600" />
+                <h3 className="text-xl font-bold">UrbanFit Gym</h3>
+              </div>
+              <p className="text-gray-600 mb-4">AI Phone Assistant captured missed calls and booked classes automatically.</p>
+              <div className="grid grid-cols-2 gap-4 text-center">
+                <div>
+                  <div className="text-3xl font-extrabold text-gray-900">+38%</div>
+                  <div className="text-xs text-gray-500">Membership sign-ups</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-extrabold text-gray-900">24/7</div>
+                  <div className="text-xs text-gray-500">Phone coverage</div>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+              <div className="flex items-center gap-3 mb-4">
+                <Video className="w-6 h-6 text-purple-600" />
+                <h3 className="text-xl font-bold">Bloom Dental</h3>
+              </div>
+              <p className="text-gray-600 mb-4">Sora/Veo video ads increased bookings and brand awareness.</p>
+              <div className="grid grid-cols-2 gap-4 text-center">
+                <div>
+                  <div className="text-3xl font-extrabold text-gray-900">+4.5x</div>
+                  <div className="text-xs text-gray-500">Ad ROAS</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-extrabold text-gray-900">-62%</div>
+                  <div className="text-xs text-gray-500">Production cost</div>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+              <div className="flex items-center gap-3 mb-4">
+                <TrendingUp className="w-6 h-6 text-blue-600" />
+                <h3 className="text-xl font-bold">Cafe Aurora</h3>
+              </div>
+              <p className="text-gray-600 mb-4">Industry strategy improved retention and upsells.</p>
+              <div className="grid grid-cols-2 gap-4 text-center">
+                <div>
+                  <div className="text-3xl font-extrabold text-gray-900">+22%</div>
+                  <div className="text-xs text-gray-500">Repeat visits</div>
+                </div>
+                <div>
+                  <div className="text-3xl font-extrabold text-gray-900">+31%</div>
+                  <div className="text-xs text-gray-500">Avg. order value</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section id="testimonials" className="py-20 px-4 bg-gray-50">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-4">What Clients Say</h2>
+          <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+            We focus on ROI and practical outcomes, not hype.
+          </p>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[{
+              name: 'Amelia R.', role: 'Owner, Cafe Aurora', quote: 'Our AI phone assistant books reservations while we sleep. Revenue is up and missed calls are gone.'
+            }, {
+              name: 'Marcus P.', role: 'Director, UrbanFit Gym', quote: 'The video campaigns look studio-grade. Sign-ups jumped almost overnight.'
+            }, {
+              name: 'Dr. Bloom', role: 'Founder, Bloom Dental', quote: 'They made AI simple. Clear strategy, fast delivery, measurable results.'
+            }].map((t, i) => (
+              <div key={i} className="bg-white p-8 rounded-xl shadow-md border border-gray-100">
+                <div className="flex text-yellow-500 mb-4" aria-label="rating">
+                  {[0,1,2,3,4].map((s) => (<Star key={s} className="w-5 h-5 fill-current" />))}
+                </div>
+                <p className="text-gray-700 mb-6">“{t.quote}”</p>
+                <div className="text-sm text-gray-600 font-semibold">{t.name}</div>
+                <div className="text-xs text-gray-500">{t.role}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="py-20 px-4">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-4">Simple, Transparent Pricing</h2>
+          <p className="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
+            Start with a free consultation. We’ll tailor packages to your goals and budget.
+          </p>
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Starter */}
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+              <div className="text-sm font-semibold text-purple-600 mb-2">Starter</div>
+              <div className="text-4xl font-extrabold mb-1">$1,499</div>
+              <div className="text-sm text-gray-500 mb-6">one-time setup</div>
+              <ul className="space-y-3 mb-8 text-gray-700">
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />AI phone assistant setup (Retell AI)</li>
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />2 promo videos (Sora/Veo)</li>
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />Basic branding kit</li>
+              </ul>
+              <a href="#contact" className="w-full inline-flex items-center justify-center bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-3 rounded-lg font-semibold">
+                Get Started
+              </a>
+            </div>
+            {/* Growth */}
+            <div className="bg-gradient-to-b from-purple-600 to-blue-600 text-white rounded-2xl p-8 shadow-xl border border-transparent relative overflow-hidden">
+              <div className="absolute top-4 right-4 text-xs bg-white/20 rounded-full px-3 py-1 font-semibold">Most Popular</div>
+              <div className="text-sm font-semibold text-white/90 mb-2">Growth</div>
+              <div className="text-4xl font-extrabold mb-1">$2,999</div>
+              <div className="text-sm text-white/80 mb-6">setup + first month</div>
+              <ul className="space-y-3 mb-8">
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-white mr-2 mt-0.5" />AI phone assistant + CRM integration</li>
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-white mr-2 mt-0.5" />4 studio-grade videos (Sora/Veo)</li>
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-white mr-2 mt-0.5" />Advanced branding system</li>
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-white mr-2 mt-0.5" />Monthly strategy session</li>
+              </ul>
+              <a href="#contact" className="w-full inline-flex items-center justify-center bg-white text-purple-700 px-6 py-3 rounded-lg font-semibold">
+                Book Consultation
+              </a>
+            </div>
+            {/* Pro */}
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
+              <div className="text-sm font-semibold text-purple-600 mb-2">Pro</div>
+              <div className="text-4xl font-extrabold mb-1">Custom</div>
+              <div className="text-sm text-gray-500 mb-6">bespoke engagement</div>
+              <ul className="space-y-3 mb-8 text-gray-700">
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />End-to-end AI transformation</li>
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />Dedicated strategist & support</li>
+                <li className="flex items-start"><CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />On-site team training</li>
+              </ul>
+              <a href="#contact" className="w-full inline-flex items-center justify-center bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-3 rounded-lg font-semibold">
+                Talk to an Expert
+              </a>
+            </div>
+          </div>
+          <div className="text-center text-gray-500 mt-6 flex items-center justify-center gap-2">
+            <Calendar className="w-4 h-4" /> Schedule your free discovery call today.
+          </div>
+        </div>
+      </section>
+
       {/* Contact Form */}
       <section id="contact" className="py-20 px-4">
         <div className="max-w-3xl mx-auto">
@@ -482,9 +668,19 @@ export default function AIConsultancy() {
               <ul className="space-y-2 text-gray-400">
                 <li>info@aibusinesssolutions.com</li>
                 <li>(555) 123-4567</li>
-                <li>Book a Consultation</li>
+                <li>
+                  <a href="#contact" className="text-purple-400 hover:text-purple-300">
+                    Book a Consultation
+                  </a>
+                </li>
               </ul>
             </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-6 text-gray-400 mb-6">
+            <a href="#" className="hover:text-white">LinkedIn</a>
+            <a href="#" className="hover:text-white">YouTube</a>
+            <a href="#" className="hover:text-white">X (Twitter)</a>
           </div>
 
           <div className="border-t border-gray-800 pt-8 text-center text-gray-400">
